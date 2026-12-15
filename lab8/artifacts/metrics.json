@@ -1,0 +1,448 @@
+{
+  "VARIANT": 6,
+  "DOMAIN": "страхование",
+  "SCENARIO": "Публикация датасета для сообщества",
+  "pii_scores": [
+    {
+      "pii_type": "ADDRESS",
+      "gold": 25,
+      "pred": 38,
+      "tp": 24,
+      "fp": 14,
+      "fn": 1,
+      "precision": 0.631578947368421,
+      "recall": 0.96
+    },
+    {
+      "pii_type": "ORGANIZATION",
+      "gold": 0,
+      "pred": 10,
+      "tp": 0,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "pii_type": "PERSON",
+      "gold": 40,
+      "pred": 44,
+      "tp": 39,
+      "fp": 5,
+      "fn": 1,
+      "precision": 0.8863636363636364,
+      "recall": 0.975
+    },
+    {
+      "pii_type": "PHONE",
+      "gold": 40,
+      "pred": 41,
+      "tp": 39,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.9512195121951219,
+      "recall": 0.975
+    },
+    {
+      "pii_type": "SNILS",
+      "gold": 25,
+      "pred": 24,
+      "tp": 24,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.96
+    }
+  ],
+  "leftover_pii_notes": 0,
+  "k_raw": {
+    "k_min": 1,
+    "n_groups": 3396,
+    "n_singletons": 2022,
+    "n_rare_le2": 2919,
+    "rows_rare_le2": 3816,
+    "max_group": 8
+  },
+  "k_curve": [
+    {
+      "k_target": 2,
+      "stats": {
+        "k_min": 1,
+        "n_groups": 2022,
+        "n_singletons": 795,
+        "n_rare_le2": 1279,
+        "rows_rare_le2": 1763,
+        "max_group": 19
+      },
+      "info_loss": 0.4045936395759717
+    },
+    {
+      "k_target": 5,
+      "stats": {
+        "k_min": 1,
+        "n_groups": 360,
+        "n_singletons": 8,
+        "n_rare_le2": 22,
+        "rows_rare_le2": 36,
+        "max_group": 101
+      },
+      "info_loss": 0.8939929328621908
+    },
+    {
+      "k_target": 10,
+      "stats": {
+        "k_min": 124,
+        "n_groups": 24,
+        "n_singletons": 0,
+        "n_rare_le2": 0,
+        "rows_rare_le2": 0,
+        "max_group": 311
+      },
+      "info_loss": 0.9929328621908127
+    }
+  ],
+  "chosen_k": 10,
+  "attack_example_n": 1,
+  "tstr_gc": {
+    "auc_baseline": 0.7201004963880846,
+    "auc_tstr": 0.6567801110474641,
+    "tstr_ratio": 0.9120672938593628,
+    "n_train": 3850,
+    "n_test": 1650,
+    "n_syn": 5500
+  },
+  "tstr_ctgan": {
+    "auc_baseline": 0.7201004963880846,
+    "auc_tstr": 0.47188381976812005,
+    "tstr_ratio": 0.6553027280706208,
+    "n_train": 3850,
+    "n_test": 1650,
+    "n_syn": 5500
+  },
+  "fid_gc": {
+    "overall": 0.9103204922211798,
+    "properties": [
+      {
+        "Property": "Column Shapes",
+        "Score": 0.955702479338843
+      },
+      {
+        "Property": "Column Pair Trends",
+        "Score": 0.8649385051035167
+      }
+    ]
+  },
+  "fid_ctgan": {
+    "overall": 0.7840287081875656,
+    "properties": [
+      {
+        "Property": "Column Shapes",
+        "Score": 0.913900826446281
+      },
+      {
+        "Property": "Column Pair Trends",
+        "Score": 0.6541565899288502
+      }
+    ]
+  },
+  "chosen_generator": "GaussianCopula",
+  "t_gc": 0.9446359510002367,
+  "t_ctgan": 12.150929393999832,
+  "hma": {
+    "clients": 4500,
+    "policies": 5500
+  },
+  "t_hma": 12.352557007001451,
+  "pii_overlap_direct": 0,
+  "dcr_nndr": {
+    "dcr_mean": 0.4487027073165459,
+    "dcr_median": 0.3979514475295828,
+    "dcr_p5": 0.11453715707753769,
+    "nndr_mean": 0.8991578245747573,
+    "nndr_median": 0.9506387928660917,
+    "share_dcr_zero": 0.0
+  },
+  "anonymeter": {
+    "singling_out": {
+      "risk": 0.0,
+      "ci": [
+        0.0,
+        0.013452415656846873
+      ],
+      "control": 0.009422663188633287,
+      "control_ci": [
+        0.0,
+        0.018845326377266575
+      ]
+    },
+    "linkability": {
+      "risk": 0.0,
+      "ci": [
+        0.0,
+        0.013452415656846873
+      ],
+      "control": 0.029045756661087954,
+      "control_ci": [
+        0.007804426416349465,
+        0.05028708690582644
+      ]
+    },
+    "inference": {
+      "risk": 0.04943109175049705,
+      "ci": [
+        0.0,
+        0.2816095648490272
+      ],
+      "control": 0.024139983292974287,
+      "control_ci": [
+        0.00511423779325831,
+        0.04316572879269026
+      ]
+    }
+  },
+  "fairness": {
+    "real_rates": {
+      "Ж": 0.2686346863468635,
+      "М": 0.33512544802867383
+    },
+    "syn_rates": {
+      "Ж": 0.29366249078850404,
+      "М": 0.31012203876525485
+    },
+    "max_abs_gap": 0.025027804441640544
+  },
+  "completeness": {
+    "products_ok": true,
+    "has_claims": true,
+    "gender_ok": true,
+    "passed": true
+  },
+  "mwem": [
+    {
+      "epsilon": 1,
+      "seconds": 4.9595607989977,
+      "abs_claim_rate_diff": 0.013863636363636411,
+      "n": 2000,
+      "tstr": {
+        "auc_baseline": 0.708490830488083,
+        "auc_tstr": 0.6042737081460925,
+        "tstr_ratio": 0.8529026518660872,
+        "n_train": 3850,
+        "n_test": 1650,
+        "n_syn": 2000
+      },
+      "tstr_ratio": 0.8529026518660872,
+      "auc_tstr": 0.6042737081460925,
+      "auc_baseline": 0.708490830488083
+    },
+    {
+      "epsilon": 3,
+      "seconds": 5.206720194000809,
+      "abs_claim_rate_diff": 0.008636363636363609,
+      "n": 2000,
+      "tstr": {
+        "auc_baseline": 0.708490830488083,
+        "auc_tstr": 0.6553036568358264,
+        "tstr_ratio": 0.9249289174065729,
+        "n_train": 3850,
+        "n_test": 1650,
+        "n_syn": 2000
+      },
+      "tstr_ratio": 0.9249289174065729,
+      "auc_tstr": 0.6553036568358264,
+      "auc_baseline": 0.708490830488083
+    },
+    {
+      "epsilon": 10,
+      "seconds": 4.6764678209983686,
+      "abs_claim_rate_diff": 0.011636363636363611,
+      "n": 2000,
+      "tstr": {
+        "auc_baseline": 0.708490830488083,
+        "auc_tstr": 0.69660084722007,
+        "tstr_ratio": 0.9832178727566284,
+        "n_train": 3850,
+        "n_test": 1650,
+        "n_syn": 2000
+      },
+      "tstr_ratio": 0.9832178727566284,
+      "auc_tstr": 0.69660084722007,
+      "auc_baseline": 0.708490830488083
+    }
+  ],
+  "mostlyai": {
+    "status": "ok",
+    "seconds": 68.35031211800015,
+    "tstr": null
+  },
+  "dpsgd": {
+    "auc_baseline": 0.7162979303524512,
+    "auc_dpsgd": 0.7093396175496083,
+    "epsilon": 2.995220345338157,
+    "delta": 1e-05,
+    "unit": "запись полиса (одна строка modeling table)",
+    "accountant": "Opacus PrivacyEngine, RDP accountant (make_private_with_epsilon)",
+    "epochs": 6
+  },
+  "budget": [
+    {
+      "step": "не-DP синтез GaussianCopula",
+      "epsilon": null,
+      "delta": null,
+      "unit": "строка полиса",
+      "accountant": null,
+      "note": "без формальной DP"
+    },
+    {
+      "step": "MOSTLY AI TabularARGN local",
+      "epsilon": null,
+      "delta": null,
+      "unit": "строка полиса",
+      "accountant": "без формальной DP (ARGN)",
+      "seconds": 68.35031211800015,
+      "status": "ok"
+    },
+    {
+      "step": "DP-SGD Opacus задача is_claim",
+      "epsilon": 2.995220345338157,
+      "delta": 1e-05,
+      "unit": "запись полиса (одна строка modeling table)",
+      "accountant": "Opacus PrivacyEngine, RDP accountant (make_private_with_epsilon)"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Прямые совпадения PII",
+      "threshold": "0",
+      "value": 0,
+      "passed": true
+    },
+    {
+      "gate": "Редкие комбинации после обобщения k",
+      "threshold": "нет count 1-2",
+      "value": 0,
+      "passed": true
+    },
+    {
+      "gate": "Singling-out (Anonymeter)",
+      "threshold": "риск ≤ контроль (95% ДИ)",
+      "value": {
+        "risk": 0.0,
+        "ci": [
+          0.0,
+          0.013452415656846873
+        ],
+        "control": 0.009422663188633287,
+        "control_ci": [
+          0.0,
+          0.018845326377266575
+        ]
+      },
+      "passed": true
+    },
+    {
+      "gate": "Linkability / inference",
+      "threshold": "≈ контроль",
+      "value": {
+        "link": {
+          "risk": 0.0,
+          "ci": [
+            0.0,
+            0.013452415656846873
+          ],
+          "control": 0.029045756661087954,
+          "control_ci": [
+            0.007804426416349465,
+            0.05028708690582644
+          ]
+        },
+        "inf": {
+          "risk": 0.04943109175049705,
+          "ci": [
+            0.0,
+            0.2816095648490272
+          ],
+          "control": 0.024139983292974287,
+          "control_ci": [
+            0.00511423779325831,
+            0.04316572879269026
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "gate": "Utility (TSTR)",
+      "threshold": "≥ 90% baseline",
+      "value": 0.9120672938593628,
+      "passed": true
+    },
+    {
+      "gate": "Полнота групп",
+      "threshold": "продукты, должники/страховые случаи, пол",
+      "value": {
+        "products_ok": true,
+        "has_claims": true,
+        "gender_ok": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "gate": "Fairness",
+      "threshold": "разрыв доли случаев по полу ≤ 0.10",
+      "value": {
+        "real_rates": {
+          "Ж": 0.2686346863468635,
+          "М": 0.33512544802867383
+        },
+        "syn_rates": {
+          "Ж": 0.29366249078850404,
+          "М": 0.31012203876525485
+        },
+        "max_abs_gap": 0.025027804441640544
+      },
+      "passed": true
+    },
+    {
+      "gate": "DP-отчёт",
+      "threshold": "(ε, δ, единица, accountant)",
+      "value": {
+        "auc_baseline": 0.7162979303524512,
+        "auc_dpsgd": 0.7093396175496083,
+        "epsilon": 2.995220345338157,
+        "delta": 1e-05,
+        "unit": "запись полиса (одна строка modeling table)",
+        "accountant": "Opacus PrivacyEngine, RDP accountant (make_private_with_epsilon)",
+        "epochs": 6
+      },
+      "passed": true
+    }
+  ],
+  "federated": {
+    "flower_version": "1.37.0",
+    "strategy": "FedAvg",
+    "n_clients": 3,
+    "rounds": 5,
+    "client_sizes": [
+      1284,
+      1283,
+      1283
+    ],
+    "auc_central": 0.7201004963880846,
+    "auc_federated": 0.7207725616306461,
+    "federated_history": [
+      0.7207725616306461,
+      0.7207725616306461,
+      0.7207725616306461,
+      0.7207725616306461,
+      0.7207725616306461
+    ],
+    "data_left_clients": false
+  },
+  "verdict": "публикуется",
+  "all_gates_passed": true,
+  "n_policies": 5500,
+  "claim_rate": 0.3023636363636364,
+  "hma_orphan_policies": 0
+}

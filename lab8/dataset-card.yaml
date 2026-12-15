@@ -1,0 +1,65 @@
+name: kemgu-analog-insurance-synthetic
+version: 1.0.0
+origin: мок-данные Faker ru_RU по схеме-аналогу BI КемГУ, домен страхование, вариант
+  6, seed=42; реальных ПДн нет
+generation_method: GaussianCopula (SDV 1.38.3) + HMA clients-policies (SDV community
+  не принимает цепочку из 3 таблиц); код lab8
+dp_parameters: (ε=2.995220345338157, δ=1e-05, единица=запись полиса (одна строка modeling
+  table), accountant=Opacus PrivacyEngine, RDP accountant (make_private_with_epsilon))
+  для DP-SGD; MWEM см. журнал
+anonymization_steps: Presidio 2.2.364 + Natasha 1.6.0 + кастомные regex; pycanon 1.3.6,
+  выбран k=10
+evaluation:
+  fidelity_overall: 0.9103204922211798
+  tstr_ratio: 0.9120672938593628
+  dcr_nndr:
+    dcr_mean: 0.4487027073165459
+    dcr_median: 0.3979514475295828
+    dcr_p5: 0.11453715707753769
+    nndr_mean: 0.8991578245747573
+    nndr_median: 0.9506387928660917
+    share_dcr_zero: 0.0
+  anonymeter:
+    singling_out:
+      risk: 0.0
+      ci:
+      - 0.0
+      - 0.013452415656846873
+      control: 0.009422663188633287
+      control_ci:
+      - 0.0
+      - 0.018845326377266575
+    linkability:
+      risk: 0.0
+      ci:
+      - 0.0
+      - 0.013452415656846873
+      control: 0.029045756661087954
+      control_ci:
+      - 0.007804426416349465
+      - 0.05028708690582644
+    inference:
+      risk: 0.04943109175049705
+      ci:
+      - 0.0
+      - 0.2816095648490272
+      control: 0.024139983292974287
+      control_ci:
+      - 0.00511423779325831
+      - 0.04316572879269026
+  fairness:
+    real_rates:
+      Ж: 0.2686346863468635
+      М: 0.33512544802867383
+    syn_rates:
+      Ж: 0.29366249078850404
+      М: 0.31012203876525485
+    max_abs_gap: 0.025027804441640544
+known_limitations: Мок, не реальные полисы; CTGAN/MWEM на тысячах строк; официальные
+  пины pycanon и anonymeter конфликтуют по numpy; без формальной DP у основного генератора;
+  HMA community только на паре clients-policies
+license: CC-BY-4.0
+contact: Кутырин Максим Вячеславович (группа МОАМ-251)
+update_policy: 'перегенерация с тем же seed; при смене схемы: мажорная версия'
+legal_basis: учебный мок без персональных данных реальных субъектов, учебная цель
+verdict: публикуется

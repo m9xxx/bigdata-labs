@@ -1,0 +1,4 @@
+k_target,info_loss,stat_k_min,stat_n_groups,stat_n_singletons,stat_n_rare_le2,stat_rows_rare_le2,stat_max_group
+2,0.4045936395759717,1,2022,795,1279,1763,19
+5,0.8939929328621908,1,360,8,22,36,101
+10,0.9929328621908127,124,24,0,0,0,311
