@@ -1,0 +1,15 @@
+pandas>=2.2,<3
+pyarrow>=14
+dask[dataframe]>=2024.1
+pyspark>=3.5
+polars>=1.0
+duckdb>=1.0
+matplotlib>=3.8
+seaborn>=0.13
+numpy>=1.26
+psutil>=5.9
+memory-profiler>=0.61
+great-expectations>=0.17,<1.0
+requests>=2.31
+jupyter>=1.0
+ipykernel>=6.29

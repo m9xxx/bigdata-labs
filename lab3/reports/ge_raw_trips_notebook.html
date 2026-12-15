@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>GE raw_trips</title>
+<style>
+body { font-family: sans-serif; margin: 24px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+tr.ok td { background: #e8f6e8; }
+tr.bad td { background: #fdeaea; }
+</style></head><body>
+<h1>Great Expectations: raw_trips</h1>
+<p>Score: <b>0.83</b>. Проверок: 5/6.
+Вход: 101766, чистых: 101763, в DLQ: 3.</p>
+<table>
+<thead><tr><th>Проверка</th><th>Поле</th><th>Успех</th><th>Неожиданных, %</th><th>Неожиданных, шт</th></tr></thead>
+<tbody><tr class='ok'><td>expect_column_values_to_not_be_null</td><td>idempotency_key</td><td>True</td><td>0.0</td><td>0</td></tr>
+<tr class='ok'><td>expect_column_values_to_be_unique</td><td>idempotency_key</td><td>True</td><td>0.0</td><td>0</td></tr>
+<tr class='bad'><td>expect_column_values_to_be_in_set</td><td>gender</td><td>False</td><td>0.002947939390366134</td><td>3</td></tr>
+<tr class='ok'><td>expect_column_values_to_be_between</td><td>time_in_hospital</td><td>True</td><td>0.0</td><td>0</td></tr>
+<tr class='ok'><td>expect_column_values_to_not_be_null</td><td>admit_ts</td><td>True</td><td>0.0</td><td>0</td></tr>
+<tr class='ok'><td>expect_column_values_to_be_unique</td><td>encounter_id</td><td>True</td><td>0.0</td><td>0</td></tr></tbody>
+</table>
+</body></html>

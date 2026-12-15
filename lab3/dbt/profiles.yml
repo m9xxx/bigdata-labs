@@ -1,0 +1,8 @@
+lab3_demand:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/warehouse.duckdb"
+      schema: main
+      threads: 4

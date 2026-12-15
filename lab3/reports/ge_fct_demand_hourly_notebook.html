@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>GE fct_demand_hourly</title>
+<style>
+body { font-family: sans-serif; margin: 24px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+tr.ok td { background: #e8f6e8; }
+tr.bad td { background: #fdeaea; }
+</style></head><body>
+<h1>Great Expectations: fct_demand_hourly</h1>
+<p>Score: <b>1.00</b>. Проверок: 2/2.
+Вход: 77484, чистых: 77484, в DLQ: 0.</p>
+<table>
+<thead><tr><th>Проверка</th><th>Поле</th><th>Успех</th><th>Неожиданных, %</th><th>Неожиданных, шт</th></tr></thead>
+<tbody><tr class='ok'><td>expect_column_values_to_be_between</td><td>hour</td><td>True</td><td>0</td><td>0</td></tr>
+<tr class='ok'><td>expect_column_values_to_be_between</td><td>trips</td><td>True</td><td>0</td><td>0</td></tr></tbody>
+</table>
+</body></html>

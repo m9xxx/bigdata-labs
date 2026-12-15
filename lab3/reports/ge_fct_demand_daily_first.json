@@ -1,0 +1,19 @@
+{
+  "suite": "fct_demand_daily",
+  "checks": 1,
+  "passed": 1,
+  "score": 1.0,
+  "input_rows": 16371,
+  "clean_rows": 16371,
+  "dlq_rows": 0,
+  "details": [
+    {
+      "suite": "fct_demand_daily",
+      "expectation": "expect_column_values_to_be_between",
+      "column": "encounters",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    }
+  ]
+}

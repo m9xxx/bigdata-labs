@@ -1,0 +1,15 @@
+name: lab3_demand
+version: "1.0.0"
+config-version: 2
+profile: lab3_demand
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+models:
+  lab3_demand:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

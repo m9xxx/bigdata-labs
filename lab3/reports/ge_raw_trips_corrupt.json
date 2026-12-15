@@ -1,0 +1,59 @@
+{
+  "suite": "raw_trips",
+  "checks": 6,
+  "passed": 3,
+  "score": 0.5,
+  "input_rows": 2964624,
+  "clean_rows": 2926828,
+  "dlq_rows": 37676,
+  "details": [
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "idempotency_key",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_be_unique",
+      "column": "idempotency_key",
+      "success": false,
+      "unexpected_percent": 0.008095461684179848,
+      "unexpected_count": 240
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "tpep_pickup_datetime",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "PULocationID",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_be_between",
+      "column": "fare_amount",
+      "success": false,
+      "unexpected_percent": 1.267411988839057,
+      "unexpected_count": 37574
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_be_between",
+      "column": "trip_distance",
+      "success": false,
+      "unexpected_percent": 0.0010456638008732304,
+      "unexpected_count": 31
+    }
+  ]
+}

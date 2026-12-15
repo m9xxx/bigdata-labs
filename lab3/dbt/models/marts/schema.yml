@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: fct_encounters_daily
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: encounters
+        tests: [not_null]
+  - name: fct_demand_daily
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: encounters
+        tests: [not_null]
+      - name: admission_type_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_admission_types')
+                field: admission_type_id

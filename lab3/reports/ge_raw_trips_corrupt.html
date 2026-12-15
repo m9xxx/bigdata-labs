@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>GE raw_trips</title>
+<style>
+body { font-family: sans-serif; margin: 24px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+tr.ok td { background: #e8f6e8; }
+tr.bad td { background: #fdeaea; }
+</style></head><body>
+<h1>Great Expectations: raw_trips</h1>
+<p>Score: <b>0.50</b>. Проверок: 3/6.
+Вход: 2964624, чистых: 2926828, в DLQ: 37676.</p>
+<table>
+<thead><tr><th>Проверка</th><th>Поле</th><th>Успех</th><th>Неожиданных, %</th><th>Неожиданных, шт</th></tr></thead>
+<tbody><tr class='ok'><td>expect_column_values_to_not_be_null</td><td>idempotency_key</td><td>True</td><td>0.0</td><td>0</td></tr>
+<tr class='bad'><td>expect_column_values_to_be_unique</td><td>idempotency_key</td><td>False</td><td>0.008095461684179848</td><td>240</td></tr>
+<tr class='ok'><td>expect_column_values_to_not_be_null</td><td>tpep_pickup_datetime</td><td>True</td><td>0.0</td><td>0</td></tr>
+<tr class='ok'><td>expect_column_values_to_not_be_null</td><td>PULocationID</td><td>True</td><td>0.0</td><td>0</td></tr>
+<tr class='bad'><td>expect_column_values_to_be_between</td><td>fare_amount</td><td>False</td><td>1.267411988839057</td><td>37574</td></tr>
+<tr class='bad'><td>expect_column_values_to_be_between</td><td>trip_distance</td><td>False</td><td>0.0010456638008732304</td><td>31</td></tr></tbody>
+</table>
+</body></html>

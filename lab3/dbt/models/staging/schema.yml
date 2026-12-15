@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: stg_encounters
+    columns:
+      - name: encounter_id
+        tests:
+          - unique
+          - not_null
+      - name: admit_date
+        tests:
+          - not_null
+  - name: stg_flu
+    columns:
+      - name: date
+        tests: [unique, not_null]
+  - name: stg_calendar
+    columns:
+      - name: date
+        tests: [unique, not_null]
+  - name: stg_admission_types
+    columns:
+      - name: admission_type_id
+        tests: [not_null]

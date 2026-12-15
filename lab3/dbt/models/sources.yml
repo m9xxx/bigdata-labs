@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: encounters
+        description: Сырой слой обращений после UPSERT в Delta и выгрузки в DuckDB
+      - name: flu
+      - name: calendar
+      - name: admission_types

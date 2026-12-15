@@ -1,0 +1,27 @@
+{
+  "suite": "fct_demand_hourly",
+  "checks": 2,
+  "passed": 2,
+  "score": 1.0,
+  "input_rows": 77484,
+  "clean_rows": 77484,
+  "dlq_rows": 0,
+  "details": [
+    {
+      "suite": "fct_demand_hourly",
+      "expectation": "expect_column_values_to_be_between",
+      "column": "hour",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    },
+    {
+      "suite": "fct_demand_hourly",
+      "expectation": "expect_column_values_to_be_between",
+      "column": "trips",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    }
+  ]
+}

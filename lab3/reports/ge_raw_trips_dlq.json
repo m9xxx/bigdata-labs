@@ -1,0 +1,59 @@
+{
+  "suite": "raw_trips",
+  "checks": 6,
+  "passed": 4,
+  "score": 0.6667,
+  "input_rows": 101766,
+  "clean_rows": 101683,
+  "dlq_rows": 83,
+  "details": [
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "idempotency_key",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_be_unique",
+      "column": "idempotency_key",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "gender",
+      "success": false,
+      "unexpected_percent": 0.002947939390366134,
+      "unexpected_count": 3
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_be_between",
+      "column": "time_in_hospital",
+      "success": false,
+      "unexpected_percent": 0.07861171707643025,
+      "unexpected_count": 80
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "admit_ts",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    },
+    {
+      "suite": "raw_trips",
+      "expectation": "expect_column_values_to_be_unique",
+      "column": "encounter_id",
+      "success": true,
+      "unexpected_percent": 0,
+      "unexpected_count": 0
+    }
+  ]
+}

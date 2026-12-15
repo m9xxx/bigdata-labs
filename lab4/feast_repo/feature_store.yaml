@@ -1,0 +1,9 @@
+project: lab4_demand
+registry: data/registry.db
+provider: local
+offline_store:
+  type: file
+online_store:
+  type: sqlite
+  path: data/online.db
+entity_key_serialization_version: 3
