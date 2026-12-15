@@ -1,0 +1,21 @@
+name: Data Pipeline CI/CD
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest tests/test_pipeline.py -q
+      - name: DBT tests (после локального прогона пайплайна данные должны быть в data/)
+        run: python -m dbt test --project-dir dbt --profiles-dir dbt
+        continue-on-error: true
+  # Деплой в production только с main и после ревью. Здесь это схема, не боевой кластер.
+  # Canary и smoke описаны в ноутбуке и README: staging -> smoke -> canary 10% -> production.
