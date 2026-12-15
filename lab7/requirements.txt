@@ -1,0 +1,20 @@
+# Пины из задания ЛР-7. Для варианта 6 медиа это аудио, поэтому добавлены transformers/torchaudio (CLAP).
+datasets==5.0.1
+torch==2.14.1
+open_clip_torch==3.3.0
+lancedb==0.38.0
+lightgbm==4.7.0
+# torchcodec==0.16.0  # опционально, на части платформ не ставится; декод через torchaudio
+transformers>=4.44
+torchaudio==2.11.1  # сборка 2.14.x на PyPI не публиковалась; 2.11.1 требует torch>=2.11 и работает с 2.14.1
+soundfile>=0.12
+librosa>=0.10
+pandas>=2.2,<3
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8
+jupyter>=1.0
+ipykernel>=6.29
+nbformat>=5.10
+nbclient>=0.10
+pyarrow>=14

@@ -1,0 +1,11 @@
+{
+  "engine": "pandas",
+  "duration_sec": 1.891071007001301,
+  "n_days": 3625,
+  "test_mape": 0.17393724121861326,
+  "test_wmape": 0.15365903728432317,
+  "weekly_mape": 0.05401277008704332,
+  "rolling7_mape": 0.056228684116102746,
+  "mape_sla": 0.15,
+  "rows": 366
+}

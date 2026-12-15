@@ -1,0 +1,28 @@
+{
+  "REQUIRED_COST_SAVINGS": 35.0,
+  "ACHIEVED_COST_SAVINGS": 93.75,
+  "SYSTEM_AVAILABILITY": 0.9936,
+  "COST_PER_JOB": 0.0016,
+  "BASELINE_COST_PER_JOB": 0.0256,
+  "DATA_DRIFT_SCORE": 0.0057652680633979185,
+  "WALL_SEC": 1.8918946980011242,
+  "CPU_SEC": 2.6666090000000002,
+  "RSS_MB": 283.04296875,
+  "BASELINE_INSTANCE": "c5.4xlarge",
+  "BASELINE_REPLICAS": 2,
+  "OPT_INSTANCE": "c5.large",
+  "OPT_REPLICAS": 1,
+  "RETRY_WITHIN_WINDOW": true,
+  "JOB": {
+    "engine": "pandas",
+    "duration_sec": 1.891071007001301,
+    "n_days": 3625,
+    "test_mape": 0.17393724121861326,
+    "test_wmape": 0.15365903728432317,
+    "weekly_mape": 0.05401277008704332,
+    "rolling7_mape": 0.056228684116102746,
+    "mape_sla": 0.15,
+    "rows": 366
+  },
+  "SLA_AVAILABILITY": 0.99
+}

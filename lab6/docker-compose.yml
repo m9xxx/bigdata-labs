@@ -1,0 +1,68 @@
+# ЛР-6, вариант 6. Наблюдаемость и job: docker compose up --build
+# Kind-кластер и операторы: scripts/kind_up.sh (нужен Docker + kind + kubectl + helm).
+# На учебной коробке агента Docker нет, локально: python scripts/run_local_checks.py
+
+services:
+  job-runner:
+    build:
+      context: .
+      dockerfile: spark/Dockerfile
+    environment:
+      PYTHONPATH: /app
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ../data:/workspace/labs/bigdata/data:ro
+
+  prometheus:
+    image: prom/prometheus:v2.45.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+
+  grafana:
+    image: grafana/grafana:8.5.1
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  load-generator:
+    build:
+      context: .
+      dockerfile: load_generator/Dockerfile
+    depends_on:
+      - job-runner
+    environment:
+      PYTHONPATH: /app
+      N_JOBS: "3"
+    volumes:
+      - ../data:/workspace/labs/bigdata/data:ro
+
+  tests:
+    build:
+      context: .
+      dockerfile: load_generator/Dockerfile
+    environment:
+      PYTHONPATH: /app
+    volumes:
+      - ./:/app
+      - ../data:/workspace/labs/bigdata/data:ro
+    command: ["python", "scripts/run_local_checks.py"]
+    profiles: ["tests"]
+
+  # kind / operators поднимаются не как обычные long-running сервисы,
+  # а скриптом scripts/kind_up.sh. Ниже CLI-обёртка, если есть docker.sock.
+  kind-control:
+    image: docker:27-cli
+    profiles: ["kind"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./:/work
+    working_dir: /work
+    entrypoint: ["/bin/sh", "scripts/kind_up.sh"]

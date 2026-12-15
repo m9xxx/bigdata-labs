@@ -1,0 +1,17 @@
+groups:
+  - name: streaming-lab5
+    rules:
+      - alert: HighModelLatency
+        expr: histogram_quantile(0.99, sum(rate(model_infer_seconds_bucket[2m])) by (le)) * 1000 > 30
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "p99 инференса выше 30 мс (вариант 6)"
+      - alert: ModelServerDown
+        expr: up{job="model-server"} == 0
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          summary: "model-server недоступен"

@@ -1,0 +1,16 @@
+pandas>=2.2,<3
+numpy>=1.26
+scikit-learn>=1.4
+onnx>=1.15
+onnxruntime>=1.17
+skl2onnx>=1.16
+fastapi>=0.110
+uvicorn>=0.27
+prometheus-client>=0.20
+redis>=5.0
+kafka-python>=2.0
+pyyaml>=6.0
+matplotlib>=3.8
+pytest>=8.0
+requests>=2.31
+pyspark>=3.5

@@ -1,0 +1,10 @@
+# Официальный оператор ставится скриптом scripts/kind_up.sh.
+# Здесь только Namespace/ссылка, чтобы репозиторий оставался компактным.
+# helm repo add spark-operator https://kubeflow.github.io/spark-operator
+# helm install spark-operator spark-operator/spark-operator -n spark-operator --create-namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: spark-operator
+  labels:
+    app.kubernetes.io/name: spark-operator

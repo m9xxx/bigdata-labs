@@ -1,0 +1,8 @@
+# helm repo add flink-operator-repo https://downloads.apache.org/flink/flink-kubernetes-operator-1.8.0/
+# helm install flink-kubernetes-operator flink-operator-repo/flink-kubernetes-operator -n flink-operator --create-namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: flink-operator
+  labels:
+    app.kubernetes.io/name: flink-operator

@@ -1,0 +1,16 @@
+groups:
+  - name: lab6
+    rules:
+      - alert: JobMissedDeadline
+        expr: increase(demand_job_late_total[1h]) > 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "Прогноз спроса не успел к 6:00"
+      - alert: HighCostPerJob
+        expr: demand_job_cost_usd > 0.02
+        labels:
+          severity: warning
+        annotations:
+          summary: "cost per job выше baseline right-sized"
