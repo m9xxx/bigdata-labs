@@ -1,0 +1,25 @@
+name: lab6-ci
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: deps
+        run: pip install -r requirements.txt
+      - name: cost and sla
+        env:
+          PYTHONPATH: .
+        run: python scripts/run_local_checks.py
+      - name: kube manifests
+        run: |
+          python -c "import yaml,sys,pathlib; 
+from pathlib import Path
+for p in Path('kubernetes').rglob('*.yaml'):
+    list(yaml.safe_load_all(p.read_text())); print('ok', p)"
